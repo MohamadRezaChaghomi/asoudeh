@@ -144,15 +144,13 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="app-shell">
       <aside className="app-sidebar" aria-label="ناوبری اصلی">
-        <Link className="app-brand brand-link" href="/dashboard" aria-label="آسوده، نمای کلی">
-          <BrandLogo
-            alt=""
-            showWordmark
-            size="sidebar"
-          />
-        </Link>
+        <div className="sidebar-brand">
+          <Link className="app-brand brand-link" href="/dashboard" aria-label="آسوده، نمای کلی">
+            <BrandLogo alt="" showWordmark size="sidebar" />
+          </Link>
+        </div>
 
-        <p className="sidebar-eyebrow">مدیریت مالی</p>
+        <p className="sidebar-eyebrow">منوی اصلی</p>
         <nav className="sidebar-nav">
           {navigation.map(({ href, label, icon: Icon }) => {
             const active = pathname === href || pathname.startsWith(`${href}/`);

@@ -193,3 +193,92 @@ test('invites, accepts, and revokes a caregiver with selected read-only permissi
   );
   await expect(page.getByText('لغوشده')).toBeVisible();
 });
+
+test('shows caregiver reports and sample transactions in polished Persian', async ({ page }) => {
+  const seniorId = '64b000000000000000000030';
+  await page.route('**/api/v1/me', async (route) => {
+    await route.fulfill({
+      json: {
+        success: true,
+        data: {
+          profile: {
+            id: '64b000000000000000000099',
+            accessibilitySettings: { fontScale: 1, highContrast: false },
+          },
+        },
+      },
+    });
+  });
+  await page.route('**/api/v1/caregiver/**', async (route) => {
+    const { pathname } = new URL(route.request().url());
+    let data: Record<string, unknown>;
+    if (pathname.endsWith('/seniors')) {
+      data = {
+        seniors: [{
+          seniorId,
+          seniorName: 'حساب تحت مراقبت',
+          permissions: ['VIEW_SUMMARY', 'VIEW_TRANSACTIONS', 'VIEW_REPORTS'],
+        }],
+      };
+    } else if (pathname.endsWith('/summary')) {
+      data = {
+        summary: {
+          period: { monthKey: '08-1405' },
+          balance: { initialBalance: 10_000_000, income: '18000000', expenses: '2000000', remaining: '26000000' },
+        },
+      };
+    } else if (pathname.endsWith('/transactions')) {
+      data = {
+        transactions: [
+          {
+            id: 'income-sample',
+            type: 'income',
+            amount: 18_000_000,
+            categoryName: 'درآمد ماهانه آزمایشی',
+            date: '2026-11-23',
+            note: 'release-demo:monthly-income',
+          },
+          {
+            id: 'expense-sample',
+            type: 'expense',
+            amount: 1_200_000,
+            categoryName: 'خرید روزانه آزمایشی',
+            date: '2026-11-23',
+            note: 'release-demo:grocery-expense',
+          },
+        ],
+      };
+    } else if (pathname.endsWith('/reports/monthly')) {
+      data = {
+        report: {
+          monthKey: '08-1405',
+          totals: { income: '18000000', expenses: '2000000', transactionCount: 3 },
+          expensesByCategory: [{
+            categoryId: 'grocery',
+            categoryName: 'خرید روزانه آزمایشی',
+            amount: '1200000',
+            sharePercentage: 60,
+          }],
+        },
+      };
+    } else {
+      await route.fulfill({ status: 404, json: { success: false } });
+      return;
+    }
+    await route.fulfill({ json: { success: true, data } });
+  });
+
+  await page.goto(`/caregiver/${seniorId}`);
+  const main = page.locator('#main-content');
+  await expect(main.getByText('خلاصهٔ مالی', { exact: true })).toBeVisible();
+  await expect(main.getByText('تراکنش‌ها', { exact: true })).toBeVisible();
+  await expect(main.getByText('گزارش‌ها', { exact: true })).toBeVisible();
+  await expect(main.getByRole('heading', { name: 'آبان ۱۴۰۵', exact: true })).toBeVisible();
+  const recentTransactions = main.getByRole('region', { name: 'تراکنش‌های اخیر' });
+  await expect(recentTransactions.getByText('۲ آذر ۱۴۰۵', { exact: false })).toHaveCount(2);
+  await expect(recentTransactions.getByText('واریز درآمد ماهانه')).toBeVisible();
+  await expect(recentTransactions.locator('li').nth(1)).toContainText('خرید روزانه');
+  await expect(main.getByText('آزمایشی', { exact: false })).toHaveCount(0);
+  await expect(main.getByText('VIEW_SUMMARY', { exact: false })).toHaveCount(0);
+  await expect(main.getByText('release-demo:', { exact: false })).toHaveCount(0);
+});

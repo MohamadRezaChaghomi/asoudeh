@@ -635,15 +635,15 @@ export default function TransactionsPage() {
   }
 
   return (
-    <main className="min-h-screen p-5" id="main-content" tabIndex={-1}>
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]">
-        <section className="app-panel order-2 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:order-1 sm:p-8">
+    <main className="min-h-screen px-4 py-4 sm:p-5" id="main-content" tabIndex={-1}>
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]">
+        <section className="app-panel order-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:order-1 sm:p-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="app-muted text-sm">مدیریت مالی</p>
-              <h1 className="mt-1 text-2xl font-bold text-asoudeh-navy">تراکنش‌ها</h1>
+              <p className="app-muted text-xs">مدیریت مالی</p>
+              <h1 className="mt-1 text-xl font-bold text-asoudeh-navy sm:text-2xl">تراکنش‌ها</h1>
             </div>
-            <Link className="rounded-lg border border-slate-300 px-4 py-2 font-medium" href="/categories">
+            <Link className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 px-3 text-sm font-medium" href="/categories">
               مدیریت دسته‌ها
             </Link>
           </div>
@@ -681,19 +681,19 @@ export default function TransactionsPage() {
             </ul>
           )}
 
-          <h2 className="mt-7 text-xl font-bold text-asoudeh-navy">فهرست تراکنش‌ها</h2>
+          <h2 className="mt-5 text-lg font-bold text-asoudeh-navy">فهرست تراکنش‌ها</h2>
           <form
             aria-label="جست‌وجو و مرتب‌سازی تراکنش‌ها"
-            className="transaction-filter-form mt-4 grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2"
+            className="transaction-filter-form mt-3 grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:grid-cols-2"
             onSubmit={handleFilterSubmit}
             aria-busy={filtering}
           >
             <div>
-              <label className="mb-1 block font-medium" htmlFor="transaction-search">
+              <label className="mb-1 block text-sm font-medium" htmlFor="transaction-search">
                 جست‌وجو در توضیحات یا نام گروه مالی
               </label>
               <input
-                className="w-full rounded-lg border border-slate-300 bg-transparent px-3"
+                className="min-h-11 w-full rounded-lg border border-slate-300 bg-transparent px-3 text-sm"
                 id="transaction-search"
                 maxLength={100}
                 onChange={(event) => setSearchInput(event.target.value)}
@@ -701,10 +701,11 @@ export default function TransactionsPage() {
               />
             </div>
             <div>
-              <label className="mb-1 block font-medium" htmlFor="transaction-sort">
+              <label className="mb-1 block text-sm font-medium" htmlFor="transaction-sort">
                 مرتب‌سازی فهرست
               </label>
               <Select
+                className="min-h-11 text-sm"
                 id="transaction-sort"
                 onChange={(value) => {
                   if (
@@ -723,55 +724,59 @@ export default function TransactionsPage() {
                 value={sortOption}
               />
             </div>
-            <button
-              className="self-end rounded-lg bg-asoudeh-navy px-4 font-medium text-white disabled:opacity-60"
-              disabled={filtering || saving}
-              type="submit"
-            >
-              {filtering ? 'در حال جست‌وجو…' : 'اعمال جست‌وجو'}
-            </button>
-            <button
-              className="self-end rounded-lg border border-slate-300 px-4 font-medium disabled:opacity-60"
-              disabled={filtering || saving}
-              onClick={clearTransactionFilters}
-              type="button"
-            >
-              پاک‌کردن
-            </button>
+            <div className="flex flex-wrap gap-2 sm:col-span-2 sm:justify-end">
+              <button
+                className="min-h-11 rounded-lg bg-asoudeh-navy px-4 text-sm font-medium text-white disabled:opacity-60"
+                disabled={filtering || saving}
+                type="submit"
+              >
+                {filtering ? 'در حال جست‌وجو…' : 'اعمال جست‌وجو'}
+              </button>
+              <button
+                className="min-h-11 rounded-lg border border-slate-300 px-4 text-sm font-medium disabled:opacity-60"
+                disabled={filtering || saving}
+                onClick={clearTransactionFilters}
+                type="button"
+              >
+                پاک‌کردن
+              </button>
+            </div>
           </form>
           {transactions.length === 0 ? (
-            <div className="app-muted mt-4 rounded-lg bg-slate-50 p-4">
+            <div className="app-muted mt-3 flex flex-wrap items-center gap-3 rounded-xl bg-slate-50 p-3 sm:p-4">
               {!filters.search && (
                 <div
                   aria-hidden="true"
-                  className="mb-3 flex size-24 items-center justify-center rounded-2xl bg-[var(--surface-muted)] text-[var(--info)]"
+                  className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-muted)] text-[var(--info)]"
                   data-testid="empty-transactions-illustration"
                 >
-                  <ReceiptText size={44} strokeWidth={1.5} />
+                  <ReceiptText size={26} strokeWidth={1.7} />
                 </div>
               )}
-              {filters.search
-                ? <p>تراکنشی پیدا نشد؛ عبارت را تغییر دهید یا فیلترها را پاک کنید.</p>
-                : <p>برای دیدن روند مالی، نخستین درآمد یا هزینه را ثبت کنید.</p>}
+              <p className="m-0 min-w-0 flex-1 text-sm leading-7">
+                {filters.search
+                  ? 'تراکنشی پیدا نشد؛ عبارت را تغییر دهید یا فیلترها را پاک کنید.'
+                  : 'برای دیدن روند مالی، نخستین درآمد یا هزینه را ثبت کنید.'}
+              </p>
               {!filters.search && (
-                <a className="mt-3 inline-flex min-h-12 items-center rounded-lg bg-asoudeh-navy px-4 font-medium text-white" href="#transaction-form">
+                <a className="inline-flex min-h-11 items-center rounded-lg bg-asoudeh-navy px-3 text-sm font-medium text-white" href="#transaction-form">
                   ثبت نخستین تراکنش
                 </a>
               )}
-              <Link className="ms-3 inline-flex min-h-12 items-center" href="/guide">
+              <Link className="inline-flex min-h-11 items-center text-sm" href="/guide">
                 راهنمای ثبت
               </Link>
             </div>
           ) : (
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-3 space-y-2">
               {transactions.map((transaction) => (
                 <li
-                  className="rounded-xl border border-slate-200 p-4"
+                  className="rounded-xl border border-slate-200 p-3"
                   key={transaction.id}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <p className="font-semibold">{transaction.categoryName}</p>
+                      <p className="text-sm font-semibold">{transaction.categoryName}</p>
                       <p className="app-muted mt-1 text-sm">
                         {formatJalaliDate(transaction.date, 'medium')}
                         {transaction.note ? ` · ${transaction.note}` : ''}
@@ -788,9 +793,9 @@ export default function TransactionsPage() {
                       />
                     </p>
                   </div>
-                  <div className="mt-3 flex gap-2">
+                  <div className="mt-2 flex gap-2">
                     <button
-                      className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium"
+                      className="min-h-11 rounded-lg border border-slate-300 px-3 text-sm font-medium"
                       disabled={saving}
                       onClick={() => startEditing(transaction)}
                       type="button"
@@ -798,7 +803,7 @@ export default function TransactionsPage() {
                       ویرایش
                     </button>
                     <button
-                      className="rounded-lg border border-rose-300 px-3 py-2 text-sm font-medium text-rose-800"
+                      className="min-h-11 rounded-lg border border-rose-300 px-3 text-sm font-medium text-rose-800"
                       disabled={saving}
                       onClick={() => void removeTransaction(transaction)}
                       type="button"
@@ -841,15 +846,15 @@ export default function TransactionsPage() {
           )}
         </section>
 
-        <section className="app-panel order-1 h-fit rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:order-2 sm:p-8" id="transaction-form">
-          <h2 className="text-xl font-bold text-asoudeh-navy">
+        <section className="app-panel order-1 h-fit rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:order-2 sm:p-5" id="transaction-form">
+          <h2 className="text-lg font-bold text-asoudeh-navy">
             {editingId ? 'ویرایش تراکنش' : 'ثبت تراکنش'}
           </h2>
-          <ol className="mt-5 grid gap-2 text-base sm:grid-cols-3" aria-label="مراحل ثبت تراکنش">
+          <ol className="mt-4 grid gap-2 text-sm sm:grid-cols-3" aria-label="مراحل ثبت تراکنش">
             {['مبلغ', 'دسته و تاریخ', 'بازبینی'].map((label, index) => (
               <li
                 aria-current={step === index + 1 ? 'step' : undefined}
-                className={`flex min-h-14 items-center gap-3 rounded-xl border px-3 py-2 sm:justify-center sm:gap-2 sm:px-2 sm:text-sm ${
+                className={`flex min-h-12 items-center gap-2 rounded-xl border px-2 py-1.5 sm:justify-center sm:gap-2 sm:px-2 ${
                   step === index + 1
                     ? 'border-[var(--brand-action)] bg-[var(--brand-action)] font-semibold text-[var(--text-on-action)]'
                     : 'border-[var(--border-soft)] bg-[var(--surface-muted)]'
@@ -867,7 +872,7 @@ export default function TransactionsPage() {
               </li>
             ))}
           </ol>
-          <form className="mt-5 space-y-4" noValidate onSubmit={handleFormSubmit}>
+          <form className="mt-4 space-y-3" noValidate onSubmit={handleFormSubmit}>
             {!isOnline && (
               <p className="rounded-lg bg-amber-50 p-3 text-amber-950" role="status">
                 اتصال اینترنت برقرار نیست. ثبت یا ویرایش تراکنش تا اتصال دوباره انجام نمی‌شود.
@@ -880,7 +885,7 @@ export default function TransactionsPage() {
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       aria-pressed={type === 'expense'}
-                      className={`flex min-h-14 items-center justify-center gap-2 rounded-lg border px-3 text-base font-semibold ${
+                      className={`flex min-h-11 items-center justify-center gap-2 rounded-lg border px-3 text-sm font-semibold ${
                         type === 'expense'
                           ? 'border-[var(--brand-action)] bg-[var(--brand-action)] text-[var(--text-on-action)]'
                           : 'border-[var(--border-soft)] bg-[var(--surface)] text-[var(--text)]'
@@ -893,7 +898,7 @@ export default function TransactionsPage() {
                     </button>
                     <button
                       aria-pressed={type === 'income'}
-                      className={`flex min-h-14 items-center justify-center gap-2 rounded-lg border px-3 text-base font-semibold ${
+                      className={`flex min-h-11 items-center justify-center gap-2 rounded-lg border px-3 text-sm font-semibold ${
                         type === 'income'
                           ? 'border-[var(--brand-action)] bg-[var(--brand-action)] text-[var(--text-on-action)]'
                           : 'border-[var(--border-soft)] bg-[var(--surface)] text-[var(--text)]'
@@ -913,7 +918,7 @@ export default function TransactionsPage() {
                   <div className="flex items-center gap-3 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 focus-within:border-[var(--focus)] focus-within:ring-2 focus-within:ring-[var(--focus)]">
                     <input
                       autoComplete="off"
-                      className="min-w-0 flex-1 border-0 bg-transparent px-0 py-4 text-start text-3xl font-bold tabular-nums"
+                      className="min-h-11 min-w-0 flex-1 border-0 bg-transparent px-0 py-2 text-start text-2xl font-bold tabular-nums"
                       dir="ltr"
                       id="transactionAmount"
                       inputMode="numeric"
@@ -941,7 +946,7 @@ export default function TransactionsPage() {
                     />
                     <span className="app-muted shrink-0 font-semibold">تومان</span>
                   </div>
-                  <p className="app-muted mt-2 text-sm">مبلغ را به تومان وارد کنید.</p>
+                  <p className="app-muted mt-1 text-xs">مبلغ را به تومان وارد کنید.</p>
                 </div>
               </>
             )}
@@ -1012,7 +1017,7 @@ export default function TransactionsPage() {
             )}
             {step === 3 && (
               <>
-                <dl className="space-y-3 rounded-lg bg-slate-50 p-4">
+                <dl className="space-y-2 rounded-lg bg-slate-50 p-3 text-sm">
                   <div className="flex justify-between gap-3">
                     <dt className="app-muted">نوع</dt>
                     <dd>{type === 'income' ? 'درآمد' : 'هزینه'}</dd>
@@ -1035,7 +1040,7 @@ export default function TransactionsPage() {
                     توضیح (اختیاری)
                   </label>
                   <textarea
-                    className="w-full rounded-lg border border-slate-300 bg-transparent px-4 py-3"
+                    className="w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 text-sm"
                     id="transactionNote"
                     maxLength={200}
                     onChange={(event) => setNote(event.target.value)}
@@ -1048,7 +1053,7 @@ export default function TransactionsPage() {
             <div className="flex flex-wrap gap-3">
               {step > 1 && (
                 <button
-                  className="min-h-12 rounded-lg border border-slate-300 px-5 py-3 font-medium"
+                  className="min-h-11 rounded-lg border border-slate-300 px-4 text-sm font-medium"
                   disabled={saving}
                   onClick={() => setStep((step - 1) as 1 | 2)}
                   type="button"
@@ -1058,7 +1063,7 @@ export default function TransactionsPage() {
               )}
               {step < 3 ? (
                 <button
-                  className="min-h-12 rounded-lg bg-[var(--brand-action)] px-5 py-3 font-semibold text-[var(--text-on-action)] disabled:opacity-60"
+                  className="min-h-11 rounded-lg bg-[var(--brand-action)] px-4 text-sm font-semibold text-[var(--text-on-action)] disabled:opacity-60"
                   disabled={saving || (step === 2 && !canUseSelectedCategory)}
                   onClick={(event) => {
                     event.preventDefault();
@@ -1070,7 +1075,7 @@ export default function TransactionsPage() {
                 </button>
               ) : (
                 <button
-                  className="min-h-12 rounded-lg bg-[var(--brand-action)] px-5 py-3 font-semibold text-[var(--text-on-action)] disabled:opacity-60"
+                  className="min-h-11 rounded-lg bg-[var(--brand-action)] px-4 text-sm font-semibold text-[var(--text-on-action)] disabled:opacity-60"
                   disabled={saving || !categoryId}
                   type="submit"
                 >
@@ -1078,7 +1083,7 @@ export default function TransactionsPage() {
                 </button>
               )}
               <button
-                className="min-h-12 rounded-lg border border-[var(--border-strong)] px-5 py-3 font-medium"
+                className="min-h-11 rounded-lg border border-[var(--border-strong)] px-4 text-sm font-medium"
                 disabled={saving}
                 onClick={resetForm}
                 type="button"
@@ -1087,7 +1092,7 @@ export default function TransactionsPage() {
               </button>
             </div>
             {!editingId && (
-              <div className="mt-6 border-t border-[var(--border-soft)] pt-4">
+              <div className="mt-4 border-t border-[var(--border-soft)] pt-3">
                 <label
                   className="flex cursor-pointer items-center justify-between gap-4 rounded-lg px-2 py-2 text-sm"
                   htmlFor="saveTransactionDraft"
