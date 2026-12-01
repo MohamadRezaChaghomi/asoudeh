@@ -1,0 +1,23 @@
+stateDiagram-v2
+    [*] --> Pending: senior invites phone + permissions
+    Pending --> Active: matching verified caregiver accepts
+    Pending --> Revoked: caregiver rejects
+    Pending --> Revoked: senior revokes
+    Active --> Revoked: senior revokes
+    Revoked --> Pending: senior re-invites same phone
+
+    state Active {
+        [*] --> ReadScopes
+        ReadScopes: VIEW_SUMMARY / VIEW_TRANSACTIONS / VIEW_REPORTS
+        ReadScopes: Each read rechecks active link, senior status, and scope
+        ReadScopes: No caregiver write endpoint
+    }
+
+    note right of Pending
+        Invitation notification is out of band.
+        No permission is granted before acceptance.
+    end note
+    note right of Revoked
+        Read requests are denied after revocation.
+        Repeated revoke for an already-revoked owned link is idempotent.
+    end note

@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    actor Owner as Account owner
+    participant UI as Settings page
+    participant API as Express API
+    participant Auth as Auth service
+    participant DB as MongoDB
+    participant Worker as Deletion worker
+
+    Owner->>UI: Request deletion and enter OTP
+    UI->>API: POST /api/v1/auth/account-deletion + Origin + CSRF + access cookie
+    API->>Auth: Validate session and OTP
+    Auth->>DB: Set deletionRequestedAt and deletionScheduledAt (+30 days)
+    Auth->>DB: Revoke active AuthSession records
+    API-->>UI: Clear auth cookies; access blocked immediately
+
+    Note over Worker,DB: Worker starts after DB connection and runs every 60 seconds.
+    Worker->>DB: Find due users, sort by deadline, limit 100
+    loop Each due account
+        Worker->>DB: Delete assistant limits, audit, sessions, budgets, links
+        Worker->>DB: Delete categories, OTP records/limits, reminders/completions, transactions
+        Worker->>DB: Delete user row only after dependent deletes
+        alt Purge succeeds
+            DB-->>Worker: Account removed
+        else Purge fails
+            Worker-->>DB: Log failure; a later pass can retry
+        end
+    end
+    Note over Owner,API: No cancellation endpoint is implemented.

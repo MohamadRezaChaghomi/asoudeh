@@ -1,0 +1,41 @@
+sequenceDiagram
+    autonumber
+    actor Owner as Account owner
+    participant UI as Transactions page
+    participant API as Express API
+    participant Guard as Origin / CSRF / auth / Zod
+    participant Tx as Transaction service
+    participant DB as MongoDB
+    participant Dash as Dashboard service
+    participant Budget as Budget service
+
+    Owner->>UI: Enter amount, type, category, date, optional note
+    UI->>API: GET /api/v1/auth/csrf when needed
+    API-->>UI: CSRF cookie and token
+    Owner->>UI: Confirm transaction
+    UI->>API: POST /api/v1/transactions + cookies + Origin + CSRF
+    API->>Guard: Validate Origin, CSRF, session, createTransactionSchema
+    Guard-->>API: Authenticated userId and validated input
+    API->>Tx: createTransaction(userId, input)
+    Tx->>DB: Check active category owned by user or system
+    Tx->>DB: Insert Transaction with userId from session
+    DB-->>Tx: Saved transaction
+    Tx-->>API: Populated transaction response
+    API-->>UI: Success response
+    UI-->>Owner: Show success and updated transaction list
+
+    Note over Dash,Budget: No precomputed dashboard/budget document is written by transaction insert.
+    Owner->>UI: Choose dashboard or budgets
+    alt Owner opens dashboard
+        UI->>API: GET /api/v1/dashboard
+        API->>Dash: Recompute current-month totals from owner transactions
+        Dash->>DB: Aggregate userId + deletedAt:null + Jalali date range
+        Dash-->>API: Balance = initial + income - expenses
+        API-->>UI: Dashboard summary
+    else Owner opens budgets
+        UI->>API: GET /api/v1/budgets?month=
+        API->>Budget: Recompute spending for owner/category/month
+        Budget->>DB: Aggregate matching non-deleted expenses
+        Budget-->>API: Spent / remaining / exact threshold status
+        API-->>UI: Budget summaries
+    end

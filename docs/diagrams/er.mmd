@@ -1,0 +1,106 @@
+erDiagram
+    USER {
+        ObjectId _id PK
+        string name
+        string phone UK
+        string email UK
+        number initialBalance
+        string role
+        date deletionScheduledAt
+    }
+    CATEGORY {
+        ObjectId _id PK
+        ObjectId userId FK "nullable; null means system category"
+        string name
+        string type
+        boolean isActive
+    }
+    TRANSACTION {
+        ObjectId _id PK
+        ObjectId userId FK
+        ObjectId categoryId FK
+        string type
+        number amount
+        date date
+        date deletedAt
+    }
+    BUDGET {
+        ObjectId _id PK
+        ObjectId userId FK
+        ObjectId categoryId FK
+        string monthKey
+        number limitAmount
+    }
+    REMINDER {
+        ObjectId _id PK
+        ObjectId userId FK
+        string recurrence
+        date date
+        date deletedAt
+    }
+    REMINDER_COMPLETION {
+        ObjectId _id PK
+        ObjectId reminderId FK
+        ObjectId userId FK
+        string monthKey
+        date completedAt
+    }
+    CAREGIVER_LINK {
+        ObjectId _id PK
+        ObjectId seniorId FK
+        ObjectId caregiverId FK
+        string caregiverPhone
+        string status
+        boolean readSummary
+        boolean readTransactions
+        boolean readReports
+    }
+    AUDIT_LOG {
+        ObjectId _id PK
+        ObjectId actorId FK
+        ObjectId targetUserId FK
+        string action
+    }
+    AUTH_SESSION {
+        ObjectId _id PK
+        ObjectId userId FK
+        string familyId
+        string tokenHash UK
+        date expiresAt
+        date idleExpiresAt
+    }
+    OTP_CHALLENGE {
+        ObjectId _id PK
+        string phoneHash UK
+        string otpHash
+        number failedAttempts
+        date codeExpiresAt
+        date blockedUntil
+    }
+    OTP_RATE_LIMIT {
+        string id PK
+        date requestTimes
+        date expiresAt
+    }
+    ASSISTANT_RATE_LIMIT {
+        string id PK
+        number requestCount
+        date expiresAt
+    }
+
+    USER o|--o{ CATEGORY : owns_personal
+    USER ||--o{ TRANSACTION : owns
+    CATEGORY ||--o{ TRANSACTION : categorizes
+    USER ||--o{ BUDGET : owns
+    CATEGORY ||--o{ BUDGET : budget_for
+    USER ||--o{ REMINDER : owns
+    REMINDER ||--o{ REMINDER_COMPLETION : completion_history
+    USER ||--o{ REMINDER_COMPLETION : owns
+    USER ||--o{ CAREGIVER_LINK : senior
+    USER o|--o{ CAREGIVER_LINK : caregiver
+    USER ||--o{ AUDIT_LOG : actor
+    USER ||--o{ AUDIT_LOG : target
+    USER ||--o{ AUTH_SESSION : has_sessions
+
+    %% OTP and rate-limit collections are keyed by hashes/window IDs; no User ref is declared.
+    %% The arrows above express Mongoose refs, not database-enforced foreign keys.

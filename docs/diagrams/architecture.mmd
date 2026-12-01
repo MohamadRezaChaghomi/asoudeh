@@ -1,0 +1,19 @@
+flowchart LR
+    Browser["Browser<br/>Next.js / React / TypeScript<br/>RTL, App Router"]
+    SW["Service worker<br/>offline shell only"]
+    Frontend["Next.js application<br/>pages, local state, Axios"]
+    API["Express REST API<br/>/api/v1"]
+    Auth["Auth/session middleware<br/>Origin + CSRF + cookies"]
+    Services["Feature controllers/services<br/>finance, reminders, reports,<br/>caregiver, assistant"]
+    DB[("MongoDB<br/>Mongoose models")]
+    SMS["SMS.ir Verify<br/>configured sandbox/production"]
+    Assistant["AI-compatible provider<br/>optional, configured only"]
+
+    Browser --> Frontend
+    Browser -. "same-origin GET navigation; offline fallback" .-> SW
+    Frontend -->|"credentialed JSON; CSRF for mutations"| API
+    API --> Auth
+    Auth --> Services
+    Services --> DB
+    Services -. "OTP delivery when configured" .-> SMS
+    Services -. "question + selected public guide references" .-> Assistant

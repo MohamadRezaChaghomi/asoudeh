@@ -1,0 +1,44 @@
+sequenceDiagram
+    autonumber
+    actor User as User
+    participant UI as Browser / Next.js
+    participant API as Express API
+    participant Origin as Origin + CSRF middleware
+    participant Auth as Auth service
+    participant DB as MongoDB
+    participant SMS as SMS.ir or development simulator
+
+    User->>UI: Open login
+    UI->>API: GET /api/v1/auth/csrf (Origin)
+    API-->>UI: Set readable asoudeh_csrf cookie + csrfToken
+    User->>UI: Submit phone
+    UI->>API: POST /api/v1/auth/otp/request + Origin + X-CSRF-Token
+    API->>Origin: Validate configured Origin
+    API->>Origin: Compare CSRF cookie/header
+    API->>Auth: Normalize phone, apply cooldown and rate limits
+    Auth->>DB: Store challenge hash and limits
+    Auth->>SMS: Send OTP only through configured mode
+    SMS-->>Auth: Provider accepted/rejected
+    API-->>UI: Generic response + resendAfterSeconds (no OTP)
+    User->>UI: Enter six-digit OTP manually
+    UI->>API: POST /api/v1/auth/otp/verify + Origin + CSRF
+    API->>Auth: Verify expiry, attempt count, hash, and single use
+    Auth->>DB: Consume challenge
+    alt Existing account
+        Auth->>DB: Create AuthSession with hashed refresh token
+        API-->>UI: HttpOnly access/refresh cookies + CSRF cookie
+    else New account
+        API-->>UI: HttpOnly registration cookie + CSRF cookie
+        User->>UI: Submit display name
+        UI->>API: POST /api/v1/auth/register/complete + Origin + CSRF
+        API->>Auth: Verify registration cookie and create profile/session
+        API-->>UI: HttpOnly access/refresh cookies + CSRF cookie
+    end
+
+    Note over UI,API: Access cookie max-age 15m; refresh cookie 30d; idle expiry 10m.
+    UI->>API: Protected request receives 401
+    UI->>API: POST /api/v1/auth/refresh + Origin + CSRF + refresh cookie
+    API->>Auth: Rotate refresh token; reject reuse of previous token
+    Auth->>DB: Replace hash; preserve session family expiry
+    API-->>UI: Set rotated HttpOnly cookies + new CSRF token
+    UI->>API: Retry eligible original request once
