@@ -8,8 +8,11 @@ import { PageSkeleton } from '@/components/ui/PageSkeleton';
 import { api, ensureCsrfToken } from '@/lib/api/client';
 import { getApiErrorMessage } from '@/lib/api/errorMessage';
 import { normalizeDigits } from '@/lib/normalizeDigits';
+import {
+  caregiverPermissionLabels,
+  type CaregiverPermission,
+} from '@/lib/caregiverPermissions';
 
-type Permission = 'VIEW_SUMMARY' | 'VIEW_TRANSACTIONS' | 'VIEW_REPORTS';
 type LinkStatus = 'pending' | 'active' | 'revoked';
 
 interface CaregiverLink {
@@ -17,7 +20,7 @@ interface CaregiverLink {
   seniorId: string;
   caregiverPhone: string;
   status: LinkStatus;
-  permissions: Permission[];
+  permissions: CaregiverPermission[];
 }
 
 interface IncomingInvitation extends CaregiverLink {
@@ -27,7 +30,7 @@ interface IncomingInvitation extends CaregiverLink {
 interface AccessibleSenior {
   seniorId: string;
   seniorName: string;
-  permissions: Permission[];
+  permissions: CaregiverPermission[];
 }
 
 interface CaregiverData {
@@ -36,12 +39,6 @@ interface CaregiverData {
   seniors: AccessibleSenior[];
 }
 
-const permissionLabels: Record<Permission, string> = {
-  VIEW_SUMMARY: 'مشاهدهٔ خلاصهٔ مالی',
-  VIEW_TRANSACTIONS: 'مشاهدهٔ تراکنش‌ها',
-  VIEW_REPORTS: 'مشاهدهٔ گزارش‌ها',
-};
-
 const caregiverAccessCardClass =
   'grid gap-4 rounded-xl border border-[var(--border-soft)] bg-[var(--surface-muted)] p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center';
 
@@ -49,7 +46,7 @@ export default function CaregiverPage() {
   const router = useRouter();
   const [data, setData] = useState<CaregiverData>({ links: [], invitations: [], seniors: [] });
   const [phone, setPhone] = useState('');
-  const [permissions, setPermissions] = useState<Permission[]>([]);
+  const [permissions, setPermissions] = useState<CaregiverPermission[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [actionId, setActionId] = useState<string>();
@@ -104,7 +101,7 @@ export default function CaregiverPage() {
     };
   }, [router]);
 
-  function togglePermission(permission: Permission) {
+  function togglePermission(permission: CaregiverPermission) {
     setPermissions((current) =>
       current.includes(permission)
         ? current.filter((value) => value !== permission)
@@ -185,8 +182,8 @@ export default function CaregiverPage() {
     }
   }
 
-  function permissionText(values: Permission[]): string {
-    return values.map((value) => permissionLabels[value]).join('، ');
+  function permissionText(values: CaregiverPermission[]): string {
+    return values.map((value) => caregiverPermissionLabels[value]).join('، ');
   }
 
   return (
@@ -234,7 +231,7 @@ export default function CaregiverPage() {
                   className="choice-fieldset space-y-2"
                 >
                   <legend>انتخاب دسترسی‌ها</legend>
-                  {(Object.keys(permissionLabels) as Permission[]).map((permission) => (
+                  {(Object.keys(caregiverPermissionLabels) as CaregiverPermission[]).map((permission) => (
                     <label
                       className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 hover:bg-[var(--surface)]"
                       key={permission}
@@ -248,7 +245,7 @@ export default function CaregiverPage() {
                         }}
                         type="checkbox"
                       />
-                      <span>{permissionLabels[permission]}</span>
+                      <span>{caregiverPermissionLabels[permission]}</span>
                     </label>
                   ))}
                 </fieldset>

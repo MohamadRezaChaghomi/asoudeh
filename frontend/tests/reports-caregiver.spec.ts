@@ -270,9 +270,9 @@ test('shows caregiver reports and sample transactions in polished Persian', asyn
 
   await page.goto(`/caregiver/${seniorId}`);
   const main = page.locator('#main-content');
-  await expect(main.getByText('خلاصهٔ مالی', { exact: true })).toBeVisible();
-  await expect(main.getByText('تراکنش‌ها', { exact: true })).toBeVisible();
-  await expect(main.getByText('گزارش‌ها', { exact: true })).toBeVisible();
+  await expect(main.getByText('مشاهدهٔ خلاصهٔ مالی', { exact: true })).toBeVisible();
+  await expect(main.getByText('مشاهدهٔ تراکنش‌ها', { exact: true })).toBeVisible();
+  await expect(main.getByText('مشاهدهٔ گزارش‌ها', { exact: true })).toBeVisible();
   await expect(main.getByRole('heading', { name: 'آبان ۱۴۰۵', exact: true })).toBeVisible();
   const recentTransactions = main.getByRole('region', { name: 'تراکنش‌های اخیر' });
   await expect(recentTransactions.getByText('۲ آذر ۱۴۰۵', { exact: false })).toHaveCount(2);

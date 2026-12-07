@@ -20,14 +20,10 @@ import {
   getCurrentJalaliMonthKey,
 } from '@/lib/jalaliDate';
 import { TomanAmount } from '@/components/ui/TomanAmount';
-
-type Permission = 'VIEW_SUMMARY' | 'VIEW_TRANSACTIONS' | 'VIEW_REPORTS';
-
-const permissionLabels: Record<Permission, string> = {
-  VIEW_SUMMARY: 'خلاصهٔ مالی',
-  VIEW_TRANSACTIONS: 'تراکنش‌ها',
-  VIEW_REPORTS: 'گزارش‌ها',
-};
+import {
+  caregiverPermissionLabels,
+  type CaregiverPermission,
+} from '@/lib/caregiverPermissions';
 
 const demoNoteLabels: Record<string, string> = {
   'release-demo:monthly-income': 'واریز درآمد ماهانه',
@@ -58,7 +54,7 @@ function formatMonth(monthKey: string): string {
 interface AccessibleSenior {
   seniorId: string;
   seniorName: string;
-  permissions: Permission[];
+  permissions: CaregiverPermission[];
 }
 
 interface SeniorSummary {
@@ -209,7 +205,7 @@ export default function CaregiverSeniorPage() {
                   className="rounded-full bg-emerald-50 px-3 py-1.5 text-sm font-medium text-emerald-800"
                   key={permission}
                 >
-                  {permissionLabels[permission]}
+                  {caregiverPermissionLabels[permission]}
                 </span>
               ))}
             </section>
