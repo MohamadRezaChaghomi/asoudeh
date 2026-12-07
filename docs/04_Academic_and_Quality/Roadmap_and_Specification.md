@@ -4,7 +4,7 @@
 
 ## Product specification summary
 
-This section summarizes the Persian project specification in [`SPECIFICATION.pdf`](../SPECIFICATION.pdf). The source PDF and accompanying DOCX are retained as academic source documents; this summary is not a replacement for either file.
+This section summarizes the Persian project specification as reviewed during earlier project documentation. The source PDF and DOCX were intentionally removed from the current repository; this summary is not a replacement for the source, which should be obtained from the project maintainer for academic verification.
 
 ### Purpose, users, and principles
 
@@ -80,6 +80,5 @@ The source specification proposes a 14-week plan: finalize requirements/wirefram
 
 ## Academic source
 
-- [Specification PDF](../SPECIFICATION.pdf) — original Persian specification; retained unchanged.
-- [Specification DOCX](../SPECIFICATION.docx) — companion source document; retained unchanged.
+- Original Persian project specification (PDF/DOCX) — intentionally not included in this repository; obtain the source from the project maintainer before relying on or citing this summary.
 - [Project_Report.md](./Project_Report.md) — academic analysis and detailed requirements evidence.

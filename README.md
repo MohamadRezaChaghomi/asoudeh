@@ -214,6 +214,8 @@ See [Frontend and Backend Development](docs/02_API_and_Development/Frontend_and_
 
 ## Documentation map
 
+- For the complete documentation index and evidence caveats, see the [documentation guide](docs/README.md).
+- [Local setup and test guide](docs/02_API_and_Development/RUN_GUIDE.md) — Windows commands and safe local test setup.
 - [System architecture and design](docs/01_Architecture_and_Design/System_Architecture.md) — component boundaries and key decisions.
 - [Database design](docs/01_Architecture_and_Design/Database_Design.md) — models, indexes, ownership and data cautions.
 - [API documentation](docs/02_API_and_Development/API_Documentation.md) — registered routes and response behavior.
@@ -223,7 +225,11 @@ See [Frontend and Backend Development](docs/02_API_and_Development/Frontend_and_
 - [Security](docs/03_Operations_and_Security/Security.md) — authentication, cookies, CSRF, privacy and operational risks.
 - [Git Workflow](docs/03_Operations_and_Security/Git_Workflow.md) — safe branch and change review guidance.
 - [Testing and Performance](docs/04_Academic_and_Quality/Testing_and_Performance.md) — test layers, verification, performance measurements and traceability summary.
+- [Test results](docs/04_Academic_and_Quality/TEST_RESULTS.md) and [quality results](docs/04_Academic_and_Quality/QUALITY_RESULTS.md) — dated local evidence.
+- [Production quality attempt](docs/04_Academic_and_Quality/QUALITY_RESULTS_PRODUCTION.md) — production Lighthouse run blocked by the HTTPS guard; no metrics were produced.
 - [Roadmap and Specification](docs/04_Academic_and_Quality/Roadmap_and_Specification.md) — dated plan and summary of the original project specification.
+- [SUS protocol](docs/04_Academic_and_Quality/SUS_OLDER_ADULTS_PROTOCOL_FA.md) — proposed user-study protocol; simulated examples are labeled and are not user findings.
+- [Project facts snapshot](docs/00_Project_Overview/PROJECT_FACTS.md) — dated technical evidence and known limitations.
 - [Brand guidance](docs/brand/BRAND-GUIDELINES.md) — approved marks, palette and typography.
 - [Engineering course report](docs/04_Academic_and_Quality/Project_Report.md) — academic analysis; not the operational source of truth.
 

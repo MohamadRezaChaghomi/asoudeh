@@ -2,17 +2,19 @@
 
 > گزارش شواهدی برای گزارش دانشگاهی؛ وضعیت کد را از snapshot مخزن جدا از ادعاهای اسناد و نتیجهٔ آزمون‌ها ثبت می‌کند. هیچ فایل منبع برنامه در این کار تغییر نکرده است.
 
+> **تاریخ snapshot:** ۲۳ نوامبر ۲۰۲۶، بر پایهٔ شاخهٔ `main`. نسخه‌ها، آمار مخزن و شماره‌خط‌ها تاریخی‌اند و وضعیت زندهٔ checkout فعلی نیستند.
+
 ## روش ارجاع و محدودیت
 
 - ارجاع‌های کد به شکل `path/to/file:<line-range>` هستند؛ شماره‌ها از checkout شاخهٔ `main` گرفته شده‌اند.
 - `docs/04_Academic_and_Quality/Roadmap_and_Specification.md:L41` شناسه‌های `FR-01..19` و قابلیت‌های افزوده از `FR-20` به بعد را فقط گروه‌بندی می‌کند؛ عنوان منفرد تمام `FR`ها و `NFR-01..06` در آن **یافت نشد**. عنوان ردیابی‌شدهٔ دیگر از `docs/04_Academic_and_Quality/Project_Report.md` یا مشخصات اولیه نقل شده و منبعش جداگانه ذکر شده است.
-- `SPECIFICATION.pdf` و `SPECIFICATION.docx` فایل دودویی‌اند و شماره‌خط متنی ندارند؛ ارجاع به فصل/بخش است، نه خط ساختگی.
+- فایل‌های PDF و DOCX مشخصات اولیه عمداً از checkout فعلی حذف شده‌اند. ارجاع‌های تاریخی این گزارش به آن‌ها بر اساس بررسی پیشین است؛ محتوای فایل‌ها را در این checkout نمی‌توان دوباره راستی‌آزمایی کرد.
 - «شاهد آزمون» یعنی فایل آزمون مرتبط در مخزن موجود است، نه اینکه در این نوبت اجرا شده باشد. نتیجهٔ اجرای ثبت‌شده در `docs/04_Academic_and_Quality/Testing_and_Performance.md:L51-L88` آمده است.
 - فقط نام متغیرهای محیطی ذکر می‌شود؛ هیچ مقدار secret یا دادهٔ شخصی در این گزارش درج نشده است.
 
 ## ۱. نیازمندی‌ها و وضعیت واقعی
 
-عنوان ستون «عنوان در Roadmap» عمداً «یافت نشد» است: خط ۴۱ Roadmap فقط دسته‌ها را می‌شمارد. برای خوانایی، عنوان قابل ردیابی در سند دیگر در ستون جدا آمده است. عناوین `FR-01..21` از `docs/SPECIFICATION.docx`، بخش ۵-۱، و جدول `docs/04_Academic_and_Quality/Project_Report.md:L316-L343`؛ `FR-22..28` از جدول ردیابی `docs/04_Academic_and_Quality/Project_Report.md:L524-L532` است.
+عنوان ستون «عنوان در Roadmap» عمداً «یافت نشد» است: خط ۴۱ Roadmap فقط دسته‌ها را می‌شمارد. برای خوانایی، عنوان قابل ردیابی در سند دیگر در ستون جدا آمده است. عناوین `FR-01..21` در گزارش پروژهٔ تاریخی و بر اساس مشخصات اولیهٔ بررسی‌شده ثبت شده‌اند؛ فایل منبع اولیه اکنون در checkout نیست. `FR-22..28` از جدول ردیابی `docs/04_Academic_and_Quality/Project_Report.md:L524-L532` است.
 
 | شناسه | عنوان در Roadmap | عنوان ردیابی‌شده | وضعیت در کد | شاهد پیاده‌سازی | شاهد آزمون |
 |---|---|---|---|---|---|
@@ -35,8 +37,8 @@
 | FR-17 | یافت نشد؛ گروه caregiver | دعوت مراقب | ناقص از نظر تحویل؛ invitation ذخیره می‌شود اما SMS/اعلان به مدعو ندارد | `backend/src/services/caregiver.service.ts:L156-L206,L267-L311`; `backend/src/models/CaregiverLink.ts:L3-L42`; `frontend/app/(dashboard)/caregiver/page.tsx:L48-L153` | `backend/src/tests/caregiver.api.test.ts:L170-L379`; `frontend/tests/reports-caregiver.spec.ts:L85-L190` |
 | FR-18 | یافت نشد؛ گروه caregiver | مشاهده توسط مراقب | کامل در API به‌شکل read-only و مجوزمحور | `backend/src/services/caregiver.service.ts:L344-L435,L437-L459`; `backend/src/controllers/caregiver.controller.ts:L66-L84`; `backend/src/routes/caregiver.routes.ts:L56-L75` | `backend/src/tests/caregiver.api.test.ts:L170-L330,L380-L502`; `frontend/tests/reports-caregiver.spec.ts:L85-L190` |
 | FR-19 | یافت نشد؛ گروه caregiver | لغو دسترسی مراقب | کامل؛ اثر لغو در درخواست بعدی اعمال می‌شود | `backend/src/services/caregiver.service.ts:L313-L340,L344-L374`; `backend/src/models/AuditLog.ts:L3-L26`; `frontend/app/(dashboard)/caregiver/page.tsx:L174-L180` | `backend/src/tests/caregiver.api.test.ts:L331-L502`; `frontend/tests/reports-caregiver.spec.ts:L85-L190` |
-| FR-20 | یافت نشد؛ Roadmap آن را از traceability می‌داند؛ عنوان: «مالکیت داده» در DOCX بخش ۵-۱ | مالکیت و جداسازی داده | کامل در مسیرهای مالی بررسی‌شده؛ آزمون منفی برای تک‌تک routeها یکسان نیست | `backend/src/middleware/auth.ts:L1-L76`; `backend/src/services/transactions.service.ts:L116-L131`; `backend/src/services/budgets.service.ts:L143-L164`; `backend/src/services/caregiver.service.ts:L344-L374` | `backend/src/tests/transactions.api.test.ts:L189-L309,L500-L554`; `backend/src/tests/budgets.api.test.ts:L427-L494`; `backend/src/tests/caregiver.api.test.ts:L170-L330` |
-| FR-21 | یافت نشد؛ Roadmap آن را از traceability می‌داند؛ عنوان: «مدیریت خطا» در DOCX بخش ۵-۱ | خطای قابل فهم و بازیابی | ناقص: قرارداد خطا و پیام فارسی هست؛ همهٔ حالت‌های UI آزمون نشده‌اند | `backend/src/middleware/errorHandler.ts:L1-L146`; `frontend/lib/api/errorMessage.ts:L1-L53`; `frontend/lib/api/client.ts:L35-L96` | `backend/src/tests/health.test.ts:L68-L99,L213-L230`; `frontend/tests/resilience.spec.ts:L27-L80` |
+| FR-20 | یافت نشد؛ Roadmap آن را از traceability می‌داند؛ در گزارش تاریخی با عنوان «مالکیت داده» ثبت شده | مالکیت و جداسازی داده | کامل در مسیرهای مالی بررسی‌شده؛ آزمون منفی برای تک‌تک routeها یکسان نیست | `backend/src/middleware/auth.ts:L1-L76`; `backend/src/services/transactions.service.ts:L116-L131`; `backend/src/services/budgets.service.ts:L143-L164`; `backend/src/services/caregiver.service.ts:L344-L374` | `backend/src/tests/transactions.api.test.ts:L189-L309,L500-L554`; `backend/src/tests/budgets.api.test.ts:L427-L494`; `backend/src/tests/caregiver.api.test.ts:L170-L330` |
+| FR-21 | یافت نشد؛ Roadmap آن را از traceability می‌داند؛ در گزارش تاریخی با عنوان «مدیریت خطا» ثبت شده | خطای قابل فهم و بازیابی | ناقص: قرارداد خطا و پیام فارسی هست؛ همهٔ حالت‌های UI آزمون نشده‌اند | `backend/src/middleware/errorHandler.ts:L1-L146`; `frontend/lib/api/errorMessage.ts:L1-L53`; `frontend/lib/api/client.ts:L35-L96` | `backend/src/tests/health.test.ts:L68-L99,L213-L230`; `frontend/tests/resilience.spec.ts:L27-L80` |
 | FR-22 | یافت نشد؛ شناسه/عنوان فقط در Project_Report | حذف حساب با OTP | کامل در کد؛ پایش و recovery عملیاتی purge تأییدنشده و API لغو ندارد | `backend/src/services/auth.service.ts:L757-L820`; `backend/src/services/accountDeletion.service.ts:L18-L110`; `backend/src/server.ts:L9-L29` | `backend/src/tests/accountDeletion.api.test.ts:L226-L318`; `backend/src/tests/accountDeletion.worker.test.ts:L33-L67`; `frontend/tests/auth.spec.ts:L704-L751` |
 | FR-23 | یافت نشد؛ شناسه/عنوان فقط در Project_Report | راهنمای هوشمند اختیاری | ناقص/اختیاری: فقط پس از پیکربندی provider در دسترس می‌شود | `backend/src/services/assistant.service.ts:L57-L89`; `backend/src/services/assistantKnowledge.ts:L1-L100`; `frontend/components/assistant/AssistantWidget.tsx:L1-L220` | `backend/src/tests/assistant.test.ts:L21-L109`; `frontend/tests/assistant.spec.ts:L18-L65` |
 | FR-24 | یافت نشد؛ شناسه/عنوان فقط در Project_Report | خواندن متن با گفتار مرورگر | کامل برای browser TTS؛ voice واقعی دستگاه در تست mock است | `frontend/components/layout/AppShell.tsx:L85-L137,L213-L239` | `frontend/tests/app-shell.spec.ts:L375-L440` |
@@ -47,7 +49,7 @@
 
 ### نیازمندی‌های غیرعملکردی (NFR)
 
-Roadmap خط ۴۴ کیفیت‌ها را نام می‌برد اما شناسه‌گذاری یا عنوان‌های منفرد `NFR-01..06` ندارد. جدول زیر عنوان‌های ردیابی موجود در `docs/04_Academic_and_Quality/Project_Report.md:L351-L356` را نشان می‌دهد. این‌ها با شش دستهٔ بدون شناسه در `SPECIFICATION.docx`، بخش ۵-۲، کاملاً هم‌ردیف نیستند؛ اختلاف در بخش ۱۳ ثبت شده است.
+Roadmap خط ۴۴ کیفیت‌ها را نام می‌برد اما شناسه‌گذاری یا عنوان‌های منفرد `NFR-01..06` ندارد. جدول زیر عنوان‌های ردیابی موجود در `docs/04_Academic_and_Quality/Project_Report.md:L351-L356` را نشان می‌دهد. این‌ها با دسته‌بندی بدون شناسهٔ مشخصات اولیه، که فایل منبع آن اکنون در checkout نیست، کاملاً هم‌ردیف نیستند؛ اختلاف در بخش ۱۳ ثبت شده است.
 
 | ID | عنوان ردیابی‌شده (در Roadmap: یافت نشد) | وضعیت واقعی | شاهد پیاده‌سازی | شاهد آزمون |
 |---|---|---|---|---|
@@ -328,15 +330,15 @@ Roadmap خط ۴۴ کیفیت‌ها را نام می‌برد اما شناسه�
 
 | مورد | ادعای سند | وضعیت در کد / ارجاع |
 |---|---|---|
-| عنوان/شناسهٔ نیازمندی‌ها | Roadmap می‌گوید اصل `FR-01..19` است و `FR-20` به بعد traceability؛ DOCX نیز `FR-20 مالکیت داده` و `FR-21 مدیریت خطا` را در catalog اولیه دارد | اختلاف بین `docs/04_Academic_and_Quality/Roadmap_and_Specification.md:L41`, `docs/04_Academic_and_Quality/Project_Report.md:L308` و `docs/SPECIFICATION.docx` بخش ۵-۱؛ شماره‌خط DOCX یافت نشد |
-| NFR numbering | Roadmap شش کیفیت را بدون شناسه می‌آورد؛ DOCX نیز کیفیت‌ها را بدون `NFR-n` دارد؛ Project_Report `NFR-01..10` با ترتیب/عناوین جدید ثبت کرده | شناسه/عنوان منفرد NFR در Roadmap: یافت نشد؛ مقایسهٔ `docs/04_Academic_and_Quality/Roadmap_and_Specification.md:L41-L44`, `docs/04_Academic_and_Quality/Project_Report.md:L351-L360`, DOCX بخش ۵-۲ |
+| عنوان/شناسهٔ نیازمندی‌ها | Roadmap می‌گوید اصل `FR-01..19` است و `FR-20` به بعد traceability؛ گزارش تاریخی برای FR-20/21 عنوان‌های cross-cutting دارد | اختلاف بین `docs/04_Academic_and_Quality/Roadmap_and_Specification.md:L41` و `docs/04_Academic_and_Quality/Project_Report.md:L308`؛ فایل مشخصات اولیه برای بازبینی مستقیم در checkout موجود نیست |
+| NFR numbering | Roadmap شش کیفیت را بدون شناسه می‌آورد؛ Project_Report `NFR-01..10` با ترتیب/عناوین جدید ثبت کرده | شناسه/عنوان منفرد NFR در Roadmap: یافت نشد؛ مقایسهٔ `docs/04_Academic_and_Quality/Roadmap_and_Specification.md:L41-L44` و `docs/04_Academic_and_Quality/Project_Report.md:L351-L360`؛ فایل منبع اولیه در checkout موجود نیست |
 | API profile/deletion/caregiver | قرارداد فعلی مسیرهای `/api/v1/me`, `/api/v1/me/profile`, `/api/v1/auth/account-deletion` و caregiver را ثبت می‌کند | این موارد با routeهای کد هم‌خوان‌اند؛ برای نمونه `docs/02_API_and_Development/API_Documentation.md:L56-L63,L87-L101,L188-L197`; `backend/src/routes/auth.routes.ts:L27-L55`, `backend/src/routes/caregiver.routes.ts:L28-L75`. ناسازگاری در این مسیرها یافت نشد. |
-| Budget methods | سند اولیه GET/POST و PUT/DELETE را پیشنهاد می‌کند | کد GET/POST/PATCH/DELETE دارد؛ `backend/src/routes/budgets.routes.ts:L21-L46`; `SPECIFICATION.docx` بخش ۱۰-۲، خط یافت نشد |
+| Budget methods | خلاصهٔ تاریخی مشخصات اولیه GET/POST و PUT/DELETE را پیشنهاد می‌کند | کد GET/POST/PATCH/DELETE دارد؛ `backend/src/routes/budgets.routes.ts:L21-L46`; فایل منبع اولیه برای بازبینی مستقیم در checkout نیست |
 | مدل transaction | اسناد اولیه `occurredOn`, `description` را به‌کار می‌برند | schema فعلی `date`, `note` است؛ `backend/src/models/Transaction.ts:L3-L20`; طرح مدل در `docs/01_Architecture_and_Design/Database_Design.md:L15-L19` |
-| یادآور | سند اولیه فیلدهای `repeat`, `status`, `doneAt` را پیشنهاد می‌کند | کد `recurrence`, `isActive`, `deletedAt` و collection مجزای `ReminderCompletion` دارد؛ `backend/src/models/Reminder.ts:L3-L25`, `backend/src/models/ReminderCompletion.ts:L4-L45`; DOCX بخش ۹-۵ |
+| یادآور | خلاصهٔ تاریخی مشخصات اولیه فیلدهای `repeat`, `status`, `doneAt` را پیشنهاد می‌کند | کد `recurrence`, `isActive`, `deletedAt` و collection مجزای `ReminderCompletion` دارد؛ `backend/src/models/Reminder.ts:L3-L25`, `backend/src/models/ReminderCompletion.ts:L4-L45`; فایل منبع اولیه برای بازبینی مستقیم در checkout نیست |
 | OTP/auth models | سند اولیه `otpCodes`/`refreshTokens` را نام می‌برد | schemaهای واقعی `OtpChallenge`, `OtpRateLimit`, `AuthSession` هستند؛ `backend/src/models/OtpChallenge.ts:L3-L24`, `backend/src/models/OtpRateLimit.ts:L3-L15`, `backend/src/models/AuthSession.ts:L5-L21` |
 | نمودار گزارش | Project_Report/مشخصات از Recharts نام می‌برند | dependency `recharts` نیست؛ component فعلی list/progressbar است، نه نمودار کتابخانه‌ای؛ `frontend/components/reports/ExpenseCategoryChart.tsx:L1-L62` |
-| آزمون DB | DOCX پیشنهاد `mongodb-memory-server` می‌کند | lockfileها آن را ندارند؛ تست‌های API به MongoDB محلی مجزا وابسته‌اند؛ `backend/src/tests/database.test.ts:L13-L40`; `docs/04_Academic_and_Quality/Testing_and_Performance.md:L33,L61-L65` |
+| آزمون DB | در تحلیل تاریخی، مشخصات اولیه `mongodb-memory-server` را پیشنهاد می‌کرد | lockfileها آن را ندارند؛ تست‌های API به MongoDB محلی مجزا وابسته‌اند؛ `backend/src/tests/database.test.ts:L13-L40`; `docs/04_Academic_and_Quality/Testing_and_Performance.md:L33,L61-L65` |
 | حد کارایی/آزمون | اسناد قدیمی قبولی کلی آزمون/هدف کمتر از ۳s را می‌آورند | INP اصلاً گزارش نشده؛ اجرای کامل backend در snapshot مستند ناقص بوده؛ `docs/04_Academic_and_Quality/Testing_and_Performance.md:L57-L65,L75-L88` |
 | حذف دسته | سند اولیه جابه‌جایی تراکنش‌ها به «متفرقه» با تأیید را پیش‌بینی می‌کند | کد حذف دسته را عمدی با 409 رد می‌کند؛ `backend/src/services/categories.service.ts:L1-L150`, `backend/src/tests/categories.api.test.ts:L235-L266`; `docs/04_Academic_and_Quality/Roadmap_and_Specification.md:L37` |
 | ارسال دعوت و reminder | مشخصات اولیه سناریوی دعوت/یادآوری را توصیف می‌کند | invitation و reminder فقط درون برنامه ثبت/نمایش می‌شوند؛ ارسال خارجی وجود ندارد؛ `backend/src/services/caregiver.service.ts:L156-L206`; `backend/src/services/reminders.service.ts:L203-L355`; `docs/04_Academic_and_Quality/Roadmap_and_Specification.md:L37` |

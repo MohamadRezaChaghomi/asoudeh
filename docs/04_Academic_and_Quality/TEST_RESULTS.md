@@ -1,6 +1,6 @@
 # نتایج آزمون و ردیابی نیازمندی‌ها
 
-تاریخ اجرا: ۱ دسامبر ۲۰۲۶، محیط محلی Windows
+تاریخ اجرا: ۱ دسامبر ۲۰۲۶، محیط محلی Windows. این گزارش snapshot همان اجراست؛ نتیجهٔ تاریخی را با وضعیت اجرای بعدی یا production یکی نگیرید.
 هدف MongoDB: فقط `127.0.0.1:27017/asoudeh_test`؛ MongoDB محلی 8.2.3. نسخهٔ CI در `.github/workflows/ci.yml`، `mongo:8.0` است؛ بنابراین نسخهٔ محلی دقیقاً با CI یکسان نبود. Docker در محیط موجود نبود. هیچ SMS واقعی ارسال نشد؛ شبیه‌ساز OTP و اجرای Sandbox خاموش بودند.
 
 ## خلاصهٔ اجرا
@@ -59,11 +59,11 @@
 | FR-27 | `backend/src/tests/health.test.ts` | PASS | endpoint سلامت/آمادگی آزموده شد. |
 | FR-28 | `frontend/tests/public-pages.spec.ts` | PASS | صفحات عمومی آزموده شدند. |
 | NFR-01 | `frontend/tests/accessibility.spec.ts`; `frontend/tests/brand-assets.spec.ts` | PARTIAL | axe روی ۹ مسیر و سه حالت تم اجرا شد؛ انطباق کامل WCAG/AT گواهی نشده است. |
-| NFR-02 | `frontend/scripts/check-performance-budget.mjs`; Lighthouse محلی | PARTIAL | سقف bundle پاس شد؛ Lighthouse روی dev محلی است و INP میدانی در دسترس نیست. جزئیات Lighthouse در `docs/QUALITY_RESULTS.md`. |
+| NFR-02 | `frontend/scripts/check-performance-budget.mjs`; Lighthouse محلی | PARTIAL | سقف bundle پاس شد؛ Lighthouse روی dev محلی است و INP میدانی در دسترس نیست. جزئیات در [گزارش کیفیت](./QUALITY_RESULTS.md). |
 | NFR-03 | `frontend/tests/responsive.spec.ts`; `frontend/tests/app-shell.spec.ts` | PARTIAL | viewportهای Chromium آزموده شدند؛ ماتریس مرورگر/دستگاه واقعی اجرا نشد. |
 | NFR-04 | lint، typecheck و buildهای این اجرا | PARTIAL | کنترل‌های ایستا موفق‌اند؛ سنجه یا مطالعهٔ مستقیم نگهداشت‌پذیری موجود نیست. |
 | NFR-05 | `backend/src/tests/auth.api.test.ts`; `backend/src/tests/caregiver.api.test.ts`; npm audit | PARTIAL | کنترل‌های CSRF/Origin/مالکیت تست دارند؛ audit وابستگی‌ها مورد دارد و آزمون نفوذ انجام نشد. |
-| NFR-06 | آزمون کاربر/SUS در مخزن یافت نشد | NOT VERIFIED | دادهٔ سنجش با سالمندان/کاربر واقعی وجود ندارد. |
+| NFR-06 | پروتکل و پرسشنامهٔ SUS در مخزن موجود است؛ مطالعهٔ کاربری اجراشده نیست | NOT VERIFIED | دادهٔ سنجش واقعی با سالمندان/کاربر واقعی وجود ندارد؛ نمونه‌های شبیه‌سازی‌شده یافتهٔ تجربی نیستند. |
 
 ## سناریوهای حساس و آزمون‌های موجود
 

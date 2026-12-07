@@ -1,6 +1,6 @@
 # نتایج کیفیت و کارایی
 
-تاریخ: ۱ دسامبر ۲۰۲۶. این گزارش خروجی‌های محلی را از وضعیت workflow تعریف‌شده جدا می‌کند؛ CI راه‌دور در این نوبت اجرا نشده است. هیچ فایل منبع یا manifest وابستگی تغییر نکرد.
+تاریخ snapshot: ۱ دسامبر ۲۰۲۶. این گزارش خروجی‌های محلی را از وضعیت workflow تعریف‌شده جدا می‌کند؛ CI راه‌دور در آن نوبت اجرا نشد. یافته‌های audit و نسخه‌های ذکرشده متعلق به همان snapshot هستند، نه وضعیت فعلی: وابستگی‌ها بعداً به `mongoose@8.24.10` و `next@15.5.29` ارتقا یافتند و audit این نسخه‌ها در این گزارش اجرا نشده است.
 
 ## کنترل‌های کد و build
 
@@ -10,10 +10,10 @@
 | `npm run typecheck` | PASS | TypeScript Backend و تولید typeهای Route/TypeScript Frontend بدون خطا؛ ۴۰٫۹۹ ثانیه |
 | `npm run build:backend` | PASS | build TypeScript موفق؛ ۳۱٫۴۹ ثانیه |
 | `npm run build:frontend` | PASS | build production موفق با URL نمونهٔ HTTPS مطابق guard پروژه؛ ۲۸٫۹۲ ثانیه |
-| `npm --prefix frontend run perf:budget` | PASS | مقادیر bundle و تصویر در `docs/TEST_RESULTS.md`؛ زمان ثبت نشد |
+| `npm --prefix frontend run perf:budget` | PASS | مقادیر bundle و تصویر در [نتایج آزمون](./TEST_RESULTS.md)؛ زمان ثبت نشد |
 | `npm --prefix frontend run test:jalali` | PASS | ۸ آزمون موفق؛ ۰٫۷۲ ثانیه |
-| Playwright با `--workers=1` | PASS جز skip مستند | ۷۷ موفق، ۱ ردشدهٔ production-only؛ ۲۹۰٫۱۱ ثانیه؛ شرح در `docs/TEST_RESULTS.md` |
-| Backend `test:coverage` | PASS جز skip مستند | ۱۷۶ موفق، ۱ ردشده؛ ۸٫۵۵ ثانیه؛ پوشش در `docs/TEST_RESULTS.md` |
+| Playwright با `--workers=1` | PASS جز skip مستند | ۷۷ موفق، ۱ ردشدهٔ production-only؛ ۲۹۰٫۱۱ ثانیه؛ شرح در [نتایج آزمون](./TEST_RESULTS.md) |
+| Backend `test:coverage` | PASS جز skip مستند | ۱۷۶ موفق، ۱ ردشده؛ ۸٫۵۵ ثانیه؛ پوشش در [نتایج آزمون](./TEST_RESULTS.md) |
 
 اجرای تست Jalali دو هشدار غیرمسدودکنندهٔ Node.js دربارهٔ type stripping و نوع module نشان داد؛ فرمان موفق بود و فایل manifest برای رفع هشدارها تغییر نکرد.
 
