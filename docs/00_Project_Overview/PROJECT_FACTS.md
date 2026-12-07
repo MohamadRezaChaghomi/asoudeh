@@ -58,7 +58,7 @@ Roadmap خط ۴۴ کیفیت‌ها را نام می‌برد اما شناسه�
 | NFR-03 | سازگاری | ناقص: Chromium خودکار و viewportهای واکنش‌گرا؛ ماتریس واقعی Chrome/Safari/Firefox/Edge اثبات نشده | `frontend/playwright.config.ts:L1-L27`; `frontend/styles/app-shell.css:L1-L677` | `frontend/tests/responsive.spec.ts:L45-L100`; `docs/04_Academic_and_Quality/Project_Report.md:L353` |
 | NFR-04 | نگهداشت‌پذیری | پیاده‌سازی ساختاری موجود؛ کیفیت نگهداشت انسانی اندازه‌گیری نشده | `backend/src/app.ts:L15-L69`; `backend/src/services/transactions.service.ts:L1-L35`; `frontend/app/layout.tsx:L1-L118`; `frontend/lib/api/client.ts:L1-L35` | `.github/workflows/ci.yml:L42-L66` و اسکریپت‌های lint/typecheck؛ آزمون مستقیم نگهداشت‌پذیری یافت نشد |
 | NFR-05 | امنیت | ناقص: کنترل‌های کدی موجود؛ penetration test و پیکربندی production تأیید نشده | `backend/src/app.ts:L15-L54`; `backend/src/middleware/requireOrigin.ts:L5-L31`; `backend/src/middleware/csrf.ts:L24-L35` | `backend/src/tests/auth.api.test.ts:L237-L266,L877-L899`; آزمون نفوذ در مخزن یافت نشد |
-| NFR-06 | کاربردپذیری | وجود ندارد به‌عنوان نتیجهٔ سنجیده: نرخ موفقیت، زمان وظیفه و SUS واقعی در مخزن یافت نشد | برنامهٔ تحقیق کاربر در `docs/04_Academic_and_Quality/Roadmap_and_Specification.md:L13-L22` است، نه پیاده‌سازی کد | آزمون کاربر واقعی/SUS یافت نشد؛ `docs/04_Academic_and_Quality/Testing_and_Performance.md:L65,L88,L107` |
+| NFR-06 | کاربردپذیری | نتیجهٔ کاربر واقعی موجود نیست: نرخ موفقیت، زمان وظیفه و SUS واقعی سنجیده نشده | پروتکل فارسی در `docs/04_Academic_and_Quality/SUS_OLDER_ADULTS_PROTOCOL_FA.md`؛ بخش دادهٔ شبیه‌سازی‌شده فقط مثال آموزشی است | آزمون کاربر واقعی/SUS یافت نشد؛ `docs/04_Academic_and_Quality/Testing_and_Performance.md:L65,L88,L107` |
 
 ## ۲. نسخه‌ها و کتابخانه‌ها
 

@@ -46,9 +46,9 @@ Remove-Item Env:MONGODB_URI, Env:TEST_MONGODB_URI, Env:JWT_SECRET, Env:AUTH_HASH
 
 The explicit database check only pings MongoDB. API suites clean up their own fixtures; inspect their target URI and test source before changing any safety checks.
 
-## Current checkout verification (2026-11-21)
+## Historical checkout verification (2026-11-21)
 
-The full browser suite ran before the final removal of unused files; focused UI and brand regressions were rerun afterward. Database-backed backend API suites did not complete because the configured URIs did not satisfy the isolated local `asoudeh_test` guard.
+This is a historical snapshot. The full browser suite ran before the final removal of unused files; focused UI and brand regressions were rerun afterward. Database-backed backend API suites did not complete because the configured URIs did not satisfy the isolated local `asoudeh_test` guard. The newer 2026-12-07 results below supersede it for the current checkout.
 
 | Check | Result |
 |---|---|
@@ -63,6 +63,12 @@ The full browser suite ran before the final removal of unused files; focused UI 
 | Full backend suite | Incomplete: 8 API test files stopped at the local-database guard; 114 tests passed and 55 were skipped in that attempt. These counts are not a full-suite pass. |
 
 No guard was bypassed, no environment values were changed, and no SMS was sent in these checks. This is local automated evidence, not production certification or user research.
+
+## Latest pre-presentation verification (2026-12-07)
+
+The latest run passed lint, typecheck, backend and frontend production builds, the 176-pass/1-skip backend suite, all 8 Jalali utility tests, the frontend performance budget, and production dependency audits (zero vulnerabilities in backend and frontend). The full one-worker Playwright run was **not clean**: 71 passed, 7 failed, and 1 production-only PWA test was skipped. Four failures passed on focused rerun; three remained reproducible in focused reruns, including an isolated-port run. The remaining cases concern public-page navigation/title loops and the broad responsive-route loop. Their failures were navigation/evaluation timeouts or an aborted `/transactions` navigation; the browser report sometimes showed rendered page content, but no root cause was established.
+
+Do not treat this E2E run as a full UI pass. Investigate the three unresolved browser cases before claiming complete route/responsive verification. The skipped production PWA case was not covered. The detailed commands, counts, and limits are recorded in [TEST_RESULTS.md](./TEST_RESULTS.md).
 
 ## Historical performance measurements
 

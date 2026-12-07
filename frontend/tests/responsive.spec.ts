@@ -32,7 +32,6 @@ const routes = [
   '/verify-otp',
   '/dashboard',
   '/transactions',
-  '/transactions/new',
   '/categories',
   '/budgets',
   '/reports',
